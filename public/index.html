@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Penny Stock Tracker</title>
+    <style>
+      body {
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+        margin: 0;
+        padding: 2rem;
+      }
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin-top: 0;
+      }
+      .controls {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      input {
+        flex: 1;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        background: #0b1220;
+        color: #f8fafc;
+        padding: 0.7rem;
+      }
+      button {
+        background: #2563eb;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        padding: 0.7rem 1rem;
+        cursor: pointer;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #111827;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th, td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #1f2937;
+        text-align: left;
+      }
+      th {
+        color: #93c5fd;
+        font-size: 0.85rem;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+      .error {
+        color: #fca5a5;
+      }
+      .cards {
+        margin-top: 1rem;
+        display: grid;
+        gap: 0.75rem;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+      .card {
+        background: #111827;
+        border: 1px solid #1f2937;
+        border-radius: 10px;
+        padding: 0.75rem;
+      }
+      .card h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Penny Stock Tracker (Live Data)</h1>
+      <p class="muted">Enter symbols like <code>SNDL:NASDAQ,TLRY:NASDAQ</code>. Exchange is optional.</p>
+      <section class="controls">
+        <input id="symbols" value="SNDL:NASDAQ,TLRY:NASDAQ,WKHS:NASDAQ,CTRM:NASDAQ,HSDT:NASDAQ" />
+        <button id="refresh">Refresh</button>
+      </section>
+
+      <p id="status" class="muted">Loading live data...</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Company</th>
+            <th>Exchange</th>
+            <th>Price</th>
+            <th>As Of</th>
+          </tr>
+        </thead>
+        <tbody id="stock-rows"></tbody>
+      </table>
+
+      <h2>Top 5 Best Picks</h2>
+      <p class="muted">Ranked automatically from a penny-stock watchlist based on current low price.</p>
+      <div id="top-picks" class="cards"></div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
