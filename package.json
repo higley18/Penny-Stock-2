@@ -1,0 +1,13 @@
+{
+  "name": "penny-stock-2",
+  "version": "1.0.0",
+  "description": "Live penny stock tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
